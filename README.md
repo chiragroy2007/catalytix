@@ -54,7 +54,7 @@ Catalytix generates high-quality plots showing the experimental data overlaid wi
 Clone the repository and install the dependencies:
 
 ```bash
-git clone https://github.com/yourusername/catalytix.git
+git clone https://github.com/chiragroy2007/catalytix.git
 cd catalytix
 pip install -r requirements.txt
 ```
