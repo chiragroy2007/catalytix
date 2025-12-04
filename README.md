@@ -4,13 +4,11 @@
 ![Python](https://img.shields.io/badge/python-3.8%2B-blue)
 ![Status](https://img.shields.io/badge/status-stable-green)
 
-**Catalytix** is a robust computational biology tool designed to model and analyze enzyme kinetics data. It leverages non-linear least squares regression to fit experimental data to the **Michaelis–Menten** equation, providing precise estimates for $V_{max}$ and $K_m$.
-
-Whether you are a researcher, student, or bioinformatician, Catalytix offers both a command-line interface for batch processing and a modern web interface for interactive exploration.
+Catalytix is a computational tool for fitting Michaelis–Menten enzyme kinetics data using non-linear regression. It provides accurate parameter estimation ($V_{max}$, $K_m$) through both a CLI and an interactive web interface.
 
 ---
 
-## 🔬 The Science
+## The Science
 
 This tool is built upon the foundational principles of enzyme kinetics established by **Leonor Michaelis** and **Maud Menten** in their seminal 1913 paper, *"Die Kinetik der Invertinwirkung"*.
 
@@ -26,7 +24,7 @@ Catalytix automates the determination of these critical parameters, replacing er
 
 ---
 
-## 📊 Visual Output
+## Visual Output
 
 Catalytix generates high-quality plots showing the experimental data overlaid with the fitted curve, along with a residual plot to assess the goodness of fit.
 
@@ -36,7 +34,7 @@ Catalytix generates high-quality plots showing the experimental data overlaid wi
 
 ---
 
-## 🚀 Features
+## Features
 
 - **Dual Interface**:
     - **CLI**: Efficient for scripting and pipelines.
@@ -47,7 +45,7 @@ Catalytix generates high-quality plots showing the experimental data overlaid wi
 
 ---
 
-## 🛠️ Installation
+## Installation
 
 ### Prerequisites
 - Python 3.8 or higher
@@ -63,7 +61,7 @@ pip install -r requirements.txt
 
 ---
 
-## 💻 Usage
+## Usage
 
 ### 1. Interactive Web App (Recommended)
 Launch the dashboard to upload data and visualize fits instantly:
@@ -87,7 +85,7 @@ python enzyme_kinetics_fitter.py --input data.csv --output-plot my_results.png
 
 ---
 
-## 📂 Input Data Format
+## Input Data Format
 Your CSV file should look like this:
 
 | Substrate_mM | Rate_uM_s |
@@ -98,8 +96,8 @@ Your CSV file should look like this:
 
 ---
 
-## 🤝 Contributing
+## Contributing
 Contributions are welcome! Please feel free to submit a Pull Request.
 
-## 📜 License
+## License
 This project is licensed under the MIT License.
