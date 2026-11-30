@@ -28,6 +28,9 @@ import matplotlib.pyplot as plt
 from scipy.optimize import curve_fit
 
 
+MIN_DATA_POINTS = 3
+
+
 def michaelis_menten(S, Vmax, Km):
     """Michaelis–Menten equation: v = (Vmax * [S]) / (Km + [S])"""
     return (Vmax * S) / (Km + S)
@@ -42,15 +45,62 @@ class FitResult:
     r_squared: float | None
 
 
+def validate_kinetics_data(S: np.ndarray, v: np.ndarray) -> None:
+    """Validate raw kinetics inputs before fitting.
+
+    Raises ValueError with a descriptive message when the data cannot
+    produce a meaningful Michaelis–Menten fit.
+    """
+    S = np.asarray(S, dtype=float)
+    v = np.asarray(v, dtype=float)
+
+    if S.shape != v.shape:
+        raise ValueError(
+            f"Substrate and velocity arrays must have the same shape "
+            f"(got {S.shape} and {v.shape})."
+        )
+
+    if S.size == 0:
+        raise ValueError("No data points provided for fitting.")
+
+    if not np.all(np.isfinite(S)):
+        raise ValueError(
+            "Substrate concentrations contain non-finite values (NaN or inf)."
+        )
+    if not np.all(np.isfinite(v)):
+        raise ValueError("Velocities contain non-finite values (NaN or inf).")
+
+    if np.any(S <= 0):
+        bad = S[S <= 0]
+        raise ValueError(
+            f"Substrate concentrations must be positive; found {bad.tolist()}."
+        )
+
+    if np.count_nonzero(v > 0) < MIN_DATA_POINTS:
+        raise ValueError(
+            f"Not enough valid data points after cleaning "
+            f"(need ≥ {MIN_DATA_POINTS})."
+        )
+
+
 def fit_michaelis_menten(S: np.ndarray, v: np.ndarray) -> FitResult:
     """Fit Michaelis–Menten parameters to data."""
-    # Clean data: remove NaN and negative values
+    S = np.asarray(S, dtype=float)
+    v = np.asarray(v, dtype=float)
+
+    # Reject unusable inputs up front with clear messages.
+    validate_kinetics_data(S, v)
+
+    # Clean data: remove NaN and non-positive values
     mask = (~np.isnan(S)) & (~np.isnan(v)) & (S > 0) & (v > 0)
     S_clean = S[mask]
     v_clean = v[mask]
 
-    if len(S_clean) < 3:
-        raise ValueError("Not enough valid data points after cleaning (need ≥ 3).")
+    if len(S_clean) < MIN_DATA_POINTS:
+        raise ValueError(
+            f"Not enough valid data points after cleaning "
+            f"(need ≥ {MIN_DATA_POINTS})."
+        )
 
     # Initial guesses
     Vmax_guess = np.max(v_clean)
